@@ -54,6 +54,7 @@ Comment headers for functions should be done in the style of Doxygen. They shoul
  * TODO: REMOVE debug printf's from this function. 
  * 
  */
+```
 
 ### Conditionals
 
