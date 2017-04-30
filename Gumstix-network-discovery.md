@@ -1,30 +1,40 @@
-Introduction
+## Introduction
 
 The struggles with getting a static IP on the network have introduced a motivation for making it easy to discover the IP addresses of gumstix on the network. This page describes how to:
 
-Place a small server program on the gumstix; the program simply opens port 10005 and responds to requests with a quote from a poem.
+ - Place a small server program on the gumstix; the program simply opens port 10005 and responds to requests with a quote from a poem.
+- Configure the gumstix so that the server program is automatically started at boot time.
+- Use nmap to search the subnet for open ports 10005.
 
-Configure the gumstix so that the server program is automatically started at boot time.
+## Steps
 
-Use nmap to search the subnet for open ports 10005.
+- Get the IP address of your gumstix.
 
-Steps
-
-Get the IP address of your gumstix.
+```
 $ ifconfig
+```
 
-Obtain the binary for the server program. It is located in the repository at ~/communication/portlistener.out.
+- Obtain the binary for the server program. It is located in the repository at ~/communication/portlistener.out.
 Copy portlistener.out to the target gumstix using scp.
-$ scp portlistener.out root@<ip address>:/home/root
 
-Affirm that portlistener.out is working. Then run portlistener.out on the gumstix. From another machine, use telnet to access the server:
+```
+$ scp portlistener.out root@<ip address>:/home/root
+```
+
+- Affirm that portlistener.out is working. Then run portlistener.out on the gumstix. From another machine, use telnet to access the server:
+
+```
 $ telnet <ip address> 10005
+```
 
 You should get a reply from J. Alfred Prufrock.
 
-Obtain the script for the server program. It is located in the repository at ~/gumstix/portlistner.sh.
+- Obtain the script for the server program. It is located in the repository at ~/gumstix/portlistner.sh.
 Copy portlistener.out to the target gumstix using scp.
+
+```
 $ scp porstlistner.out root@<ip address>:/etc/init.d
+```
 
 On the gumstix, create a symbolic link to the server script in /etc/rcS.d. Doing so means that portlistener.sh is on the list of scripts that the system calls at boot time.
 
