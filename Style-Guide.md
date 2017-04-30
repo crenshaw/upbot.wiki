@@ -35,10 +35,10 @@ Example taken from compass.c:
 ```
 
 Comment headers for functions should be done in the style of Doxygen. They should:
--- begin with /*``*.
--- include the function's name, with ().
--- specify each parameter using @param.
--- specify the return value using @return.
+- begin with /*``*.
+- include the function's name, with ().
+- specify each parameter using @param.
+- specify the return value using @return.
 
 ```
 /** 
@@ -159,20 +159,28 @@ When including *.h files, include standard library headers first, followed by cu
 #include "acceptor.h" #include "services.h" 
 ```
 
-Never #include a *.c file. No exceptions.
-Indentation
+- Never #include a *.c file. No exceptions.
+
+### Indentation
 
 Indented blocks should use four spaces
-Makefiles
+
+### Makefiles
 
 Except for single-file, throw-away experiments, all programs must be accompanied by a makefile.
 To be consistent across all code, makefiles should be entitled, 'makefile', that is, with a little m.
 Makefiles should have comment headers that describe their purpose, author, and creation date. For example,
+
+```
 # Filename: makefile (for daemon demo) 
 # Author: Fernando Freire # Date created: 7/7/2013
+```
 
-Makefiles should generate executable files with the .out extension to indicate their binary status and to insure that git automatically ignores them. For example
+Makefiles should generate executable files with the .out extension to indicate their binary status and to insure that git automatically ignores them. For example:
+
+```
 daemon: daemon_objects @gcc -pthread -o tbd.out become_daemon.o test_become_daemon.c
+```
 
 ### Variables
 
